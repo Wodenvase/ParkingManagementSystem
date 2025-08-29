@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.user.replicas }}
+  selector:
+    matchLabels: { app: user-service }
+  template:
+    metadata:
+      labels: { app: user-service }
+    spec:
+      containers:
+      - name: user
+        image: {{ .Values.user.image | quote }}
+        ports:
+        - containerPort: {{ .Values.user.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: {{ .Values.namespace }}
+spec:
+  selector: { app: user-service }
+  ports:
+  - port: {{ .Values.user.port }}
+    targetPort: {{ .Values.user.port }}
+    name: http
+  type: ClusterIP

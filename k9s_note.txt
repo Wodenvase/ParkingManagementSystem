@@ -1,0 +1,1 @@
+Note: Replace <dockerhub-user> with your Docker Hub username before applying manifests.

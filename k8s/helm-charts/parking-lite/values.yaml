@@ -1,0 +1,25 @@
+namespace: parking
+
+gateway:
+  image: "dipanta123/gateway-service:0.1"
+  replicas: 1
+  port: 8080
+
+parking:
+  image: "dipanta123/parking-service:0.1"
+  replicas: 1
+  port: 8081
+
+user:
+  image: "dipanta123/user-service:0.1"
+  replicas: 1
+  port: 8082
+
+ingress:
+  enabled: true
+  className: nginx
+  paths:
+    - path: /api/parking
+      service: gateway
+    - path: /api/users
+      service: gateway

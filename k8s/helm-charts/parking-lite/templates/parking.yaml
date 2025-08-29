@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parking-service
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.parking.replicas }}
+  selector:
+    matchLabels: { app: parking-service }
+  template:
+    metadata:
+      labels: { app: parking-service }
+    spec:
+      containers:
+      - name: parking
+        image: {{ .Values.parking.image | quote }}
+        ports:
+        - containerPort: {{ .Values.parking.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parking-service
+  namespace: {{ .Values.namespace }}
+spec:
+  selector: { app: parking-service }
+  ports:
+  - port: {{ .Values.parking.port }}
+    targetPort: {{ .Values.parking.port }}
+    name: http
+  type: ClusterIP
